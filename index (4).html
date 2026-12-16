@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لا تفتحه قدام أحد</title>
+<meta property="og:title" content="لا تفتحه قدام أحد">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- مزحة فقط: لا تجمع بيانات ولا تغيّر شيئا في الجهاز. المزحة تنكشف تلقائيا في النهاية -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+body{font-family:-apple-system,system-ui,"SF Arabic","Geeza Pro",Roboto,"Noto Sans Arabic",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+[hidden]{display:none!important}
+#hack{background:#000;color:#fff;gap:22px}
+.bar{width:min(58vw,240px);height:5px;border-radius:3px;background:#3a3a3c;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:#fff}
+#hack p{font-size:17px;line-height:1.5}
+#joke{background:#ffd43b;color:#1d1d1d;gap:12px}
+#joke h2{font-size:34px;line-height:1.4}
+#joke p{font-size:19px;line-height:1.6}
+</style>
+</head>
+<body>
+<section id="hack">
+  <div class="bar"><i></i></div>
+  <p>جاري نقل البيانات من جهازك</p>
+</section>
+<section id="joke" hidden>
+  <p>تم نقل بياناتك كاملة، وما لقينا فيها شي يستاهل. رجعناها لك.</p>
+  <h2>أمزح معك</h2>
+</section>
+<script>
+{
+const LOAD=12,BLACK=5; // بالثواني: مدة امتلاء الشريط، ثم مدة الشاشة السوداء
+const hack=document.getElementById('hack'),joke=document.getElementById('joke'),fill=hack.querySelector('i'),t0=Date.now();
+const timer=setInterval(()=>{
+  const s=(Date.now()-t0)/1000;
+  fill.style.width=Math.min(100,s/LOAD*100)+'%';
+  if(s>=LOAD+.4)hack.hidden=true;
+  if(s>=LOAD+.4+BLACK){clearInterval(timer);joke.hidden=false}
+},50);
+}
+</script>
+</body>
+</html>
